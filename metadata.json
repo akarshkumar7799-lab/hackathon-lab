@@ -1,0 +1,6 @@
+{
+  "name": "CODE ARENA – The Ultimate Coding Hackathon",
+  "description": "Think. Code. Compete. Conquer. A competitive online coding hackathon platform supporting C, C++, Python, and Java with real sandboxed code execution, automatic accuracy analytics, and detailed wrong-answer explanations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

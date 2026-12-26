@@ -1,0 +1,172 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user account profile and cumulative hackathon statistics (owner-only access due to email PII).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "totalPoints": { "type": "number" },
+        "hackathonsParticipated": { "type": "number" },
+        "problemsSolved": { "type": "number" },
+        "highestAccuracy": { "type": "number" },
+        "avgAccuracy": { "type": "number" },
+        "totalSubmissions": { "type": "number" },
+        "bestTimeSeconds": { "type": "number" },
+        "favoriteLanguage": { "type": "string", "enum": ["c", "cpp", "python", "java"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "totalPoints",
+        "hackathonsParticipated",
+        "problemsSolved",
+        "highestAccuracy",
+        "avgAccuracy",
+        "totalSubmissions",
+        "bestTimeSeconds",
+        "favoriteLanguage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Publicly readable non-PII competitor ranking entry synced by the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "totalPoints": { "type": "number" },
+        "avgAccuracy": { "type": "number" },
+        "highestAccuracy": { "type": "number" },
+        "problemsSolved": { "type": "number" },
+        "hackathonsCount": { "type": "number" },
+        "bestTimeSeconds": { "type": "number" },
+        "favoriteLanguage": { "type": "string", "enum": ["c", "cpp", "python", "java"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "totalPoints",
+        "avgAccuracy",
+        "highestAccuracy",
+        "problemsSolved",
+        "hackathonsCount",
+        "bestTimeSeconds",
+        "favoriteLanguage",
+        "updatedAt"
+      ]
+    },
+    "HackathonSession": {
+      "title": "HackathonSession",
+      "description": "Completed hackathon session record stored under a user's private subcollection.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["c", "cpp", "python", "java"] },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "category": { "type": "string", "maxLength": 80 },
+        "durationMinutes": { "type": "number" },
+        "timeTakenSeconds": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "attemptedCount": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "wrongCount": { "type": "number" },
+        "overallAccuracy": { "type": "number" },
+        "totalScore": { "type": "number" },
+        "bonusScore": { "type": "number" },
+        "performanceRating": { "type": "string", "maxLength": 40 },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "sessionId",
+        "userId",
+        "language",
+        "difficulty",
+        "category",
+        "durationMinutes",
+        "timeTakenSeconds",
+        "totalQuestions",
+        "attemptedCount",
+        "correctCount",
+        "wrongCount",
+        "overallAccuracy",
+        "totalScore",
+        "bonusScore",
+        "performanceRating",
+        "completedAt"
+      ]
+    },
+    "SubmissionRecord": {
+      "title": "SubmissionRecord",
+      "description": "Individual challenge submission record stored under a user's private subcollection.",
+      "type": "object",
+      "properties": {
+        "submissionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "maxLength": 80 },
+        "questionTitle": { "type": "string", "maxLength": 160 },
+        "language": { "type": "string", "enum": ["c", "cpp", "python", "java"] },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "category": { "type": "string", "maxLength": 80 },
+        "code": { "type": "string", "maxLength": 20000 },
+        "passedCount": { "type": "number" },
+        "totalCount": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "status": { "type": "string", "maxLength": 60 },
+        "executionTimeMs": { "type": "number" },
+        "scoreEarned": { "type": "number" },
+        "actualOutput": { "type": "string", "maxLength": 4000 },
+        "expectedOutput": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "submissionId",
+        "userId",
+        "questionId",
+        "questionTitle",
+        "language",
+        "difficulty",
+        "category",
+        "code",
+        "passedCount",
+        "totalCount",
+        "accuracy",
+        "status",
+        "executionTimeMs",
+        "scoreEarned",
+        "actualOutput",
+        "expectedOutput",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private profile document storing email PII and aggregate stats."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/HackathonSession" },
+      "description": "Completed hackathon sessions belonging to the user."
+    },
+    "/users/{userId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/SubmissionRecord" },
+      "description": "Individual coding challenge submissions belonging to the user."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Publicly readable non-PII leaderboard entries written solely by the matching authenticated user."
+    }
+  }
+}
